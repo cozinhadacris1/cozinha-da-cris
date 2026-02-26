@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Cozinha da Cris</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8f0;
+    padding: 20px;
+}
+h1 {
+    text-align: center;
+    color: #d35400;
+}
+.card {
+    background: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+button {
+    background: #d35400;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    width: 100%;
+    font-size: 16px;
+}
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🍲 Cozinha da Cris</h1>
+<p><strong>Entrega em Serra - Barcelona</strong></p>
+
+<div class="card">
+    <label>Escolha sua marmita:</label>
+    <select id="marmita">
+        <option value="Padrão - R$18">Padrão - R$18</option>
+        <option value="Opção 1 - R$20">Opção 1 - R$20</option>
+        <option value="Opção 2 - R$20">Opção 2 - R$20</option>
+        <option value="Fit - R$22">Fit - R$22</option>
+    </select>
+
+    <label>Forma de pagamento:</label>
+    <select id="pagamento">
+        <option value="Pix">Pix</option>
+        <option value="Dinheiro">Dinheiro</option>
+    </select>
+
+    <label>Nome:</label>
+    <input type="text" id="nome">
+
+    <label>Endereço:</label>
+    <input type="text" id="endereco">
+
+    <button onclick="enviarPedido()">Finalizar Pedido</button>
+</div>
+
+<script>
+function enviarPedido() {
+    var marmita = document.getElementById("marmita").value;
+    var pagamento = document.getElementById("pagamento").value;
+    var nome = document.getElementById("nome").value;
+    var endereco = document.getElementById("endereco").value;
+
+    var mensagem = "🍲 *Pedido - Cozinha da Cris* %0A%0A" +
+                   "👤 Nome: " + nome + "%0A" +
+                   "📍 Endereço: " + endereco + "%0A" +
+                   "🍛 Marmita: " + marmita + "%0A" +
+                   "💰 Pagamento: " + pagamento;
+
+    var telefone = "5527997550718";
+    var url = "https://wa.me/" + telefone + "?text=" + mensagem;
+
+    window.open(url, '_blank');
+}
+</script>
+
+</body>
+</html>
